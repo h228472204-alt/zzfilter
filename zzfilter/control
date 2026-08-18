@@ -1,0 +1,9 @@
+Package: com.zzfilter.tweak
+Name: ZZFilter（转转筛选助手）
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: 给转转列表页加「型号 / 系统版本 / 价格 / 内存」筛选面板，点击结果直接跳转商品详情。个人学习用途模板。
+Maintainer: ZZFilter Dev
+Author: ZZFilter Dev
+Section: Tweaks
+Depends: mobilesubstrate | ellekit
