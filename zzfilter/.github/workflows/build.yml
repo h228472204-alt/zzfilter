@@ -1,0 +1,33 @@
+name: Build ZZFilter deb
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies & Theos
+        run: |
+          brew install ldid
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+
+      - name: Build rootless .deb
+        run: |
+          if [ -f "zzfilter/Makefile" ]; then cd zzfilter; fi
+          export THEOS="$HOME/theos"
+          export THEOS_PACKAGE_SCHEME=rootless
+          make package
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zzfilter-deb
+          path: |
+            packages/*.deb
+            zzfilter/packages/*.deb
